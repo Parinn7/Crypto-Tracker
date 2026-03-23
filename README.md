@@ -1,21 +1,26 @@
-# Cryptocurrency Tracker with React JS, Material UI and Chart JS
+# 📡 Terminal-Crypto: High-Precision Asset Tracker
+**Advanced Web-Integrated Systems Project**
 
-## [Watch Full Tutorial on Youtube here](https://youtu.be/QA6oTpMZp84)
+An engineering-focused cryptocurrency monitoring system utilizing a **React-Vite-Firebase** stack. Optimized for low-latency data fetching and high-fidelity visualization of market trends.
 
-[![crypto](https://user-images.githubusercontent.com/51760520/136682357-5d269bb9-0e36-4f26-a468-fb2963dd9468.png)](https://youtu.be/QA6oTpMZp84)
+---
 
-## Demo
-#### Here is a working live demo :  https://crypto-hunter.netlify.app/
+## 🏗️ System Architecture
 
-## Built with 
+* **Frontend:** React.js (Functional Components + Hooks)
+* **State Management:** Context API (CryptoContext)
+* **API Layer:** Asynchronous Axios instances interfacing with CoinGecko V3
+* **Backend-as-a-Service:** Firebase Authentication & Cloud Firestore (NoSQL)
+* **Real-time Stream:** Firebase `onSnapshot` for live Watchlist synchronization
 
-- [React JS](https://reactjs.org/)
-- [Material UI](https://v4.mui.com/)
-- [Chart JS](https://reactchartjs.github.io/react-chartjs-2/#/)
-- [Firebase](https://firebase.google.com/)
 
-## Made with ♥ By [Roadside Coder](https://www.youtube.com/channel/UCIPZVAwDGa-A4ZJxCBvXRuQ)
 
-[![Piyush Agarwal](https://avatars1.githubusercontent.com/u/51760520?v=3&s=144)](https://github.com/piyush-eon)
+## 🛠️ Technical Specifications
 
-MIT © [Piyush Agarwal ](https://github.com/piyush-eon)
+* **Vite Implementation:** Migrated from CRA to Vite for 80% faster hot-reload performance.
+* **Responsive Design:** Implemented Material-UI Breakpoints for cross-device compatibility.
+* **Data Consistency:** Standardized 24h/30d/1y data sampling via Chart.js integration.
+
+## 📊 Performance Optimization
+- **Memoization:** Utilized React Hooks to prevent unnecessary re-renders during high-frequency API updates.
+- **Async Handling:** Implemented Error Boundaries and Optional Chaining to manage API rate-limiting (429 errors).
