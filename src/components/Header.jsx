@@ -1,3 +1,4 @@
+import React from 'react';
 import {
   AppBar,
   Container,
@@ -51,7 +52,7 @@ function Header() {
               variant="h6"
               className={classes.title}
             >
-              Crypto Hunter
+              Parin's Crypto Tracker
             </Typography>
             <Select
               variant="outlined"

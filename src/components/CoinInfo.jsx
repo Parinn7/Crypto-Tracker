@@ -1,3 +1,4 @@
+import React from 'react';
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { HistoricalChart } from "../config/api";
@@ -11,6 +12,28 @@ import {
 import SelectButton from "./SelectButton";
 import { chartDays } from "../config/data";
 import { CryptoState } from "../CryptoContext";
+
+// --- MANDATORY CHART.js REGISTRATION FOR VITE ---
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Legend,
+} from 'chart.js';
+
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Legend
+);
 
 const CoinInfo = ({ coin }) => {
   const [historicData, setHistoricData] = useState();
@@ -38,9 +61,15 @@ const CoinInfo = ({ coin }) => {
   const classes = useStyles();
 
   const fetchHistoricData = async () => {
-    const { data } = await axios.get(HistoricalChart(coin.id, days, currency));
-
-    setHistoricData(data.prices);
+    try {
+      const { data } = await axios.get(HistoricalChart(coin.id, days, currency));
+      // Safety check: only set data if 'prices' exists in the response
+      if (data && data.prices) {
+        setHistoricData(data.prices);
+      }
+    } catch (error) {
+      console.log("Error fetching historic data: ", error);
+    }
   };
 
   useEffect(() => {
@@ -60,6 +89,7 @@ const CoinInfo = ({ coin }) => {
   return (
     <ThemeProvider theme={darkTheme}>
       <div className={classes.container}>
+        {/* If historicData is null or undefined, show the loader */}
         {!historicData ? (
           <CircularProgress
             style={{ color: "gold" }}
@@ -70,7 +100,8 @@ const CoinInfo = ({ coin }) => {
           <>
             <Line
               data={{
-                labels: historicData.map((coin) => {
+                // Added ?. to prevent crashing if data is missing
+                labels: historicData?.map((coin) => {
                   let date = new Date(coin[0]);
                   let time =
                     date.getHours() > 12
@@ -81,7 +112,7 @@ const CoinInfo = ({ coin }) => {
 
                 datasets: [
                   {
-                    data: historicData.map((coin) => coin[1]),
+                    data: historicData?.map((coin) => coin[1]),
                     label: `Price ( Past ${days} Days ) in ${currency}`,
                     borderColor: "#EEBC1D",
                   },
@@ -106,7 +137,10 @@ const CoinInfo = ({ coin }) => {
               {chartDays.map((day) => (
                 <SelectButton
                   key={day.value}
-                  onClick={() => setDays(day.value)}
+                  onClick={() => {
+                    setDays(day.value);
+                    setHistoricData(null); // Reset data so loader shows when switching days
+                  }}
                   selected={day.value === days}
                 >
                   {day.label}

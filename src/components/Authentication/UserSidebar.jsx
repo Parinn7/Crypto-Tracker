@@ -9,6 +9,7 @@ import { numberWithCommas } from "../CoinsTable";
 import { AiFillDelete } from "react-icons/ai";
 import { doc, setDoc } from "firebase/firestore";
 
+// --- RESTORED STYLES START ---
 const useStyles = makeStyles({
   container: {
     width: 350,
@@ -64,6 +65,7 @@ const useStyles = makeStyles({
     boxShadow: "0 0 3px black",
   },
 });
+// --- RESTORED STYLES END ---
 
 export default function UserSidebar() {
   const classes = useStyles();
@@ -71,8 +73,6 @@ export default function UserSidebar() {
     right: false,
   });
   const { user, setAlert, watchlist, coins, symbol } = CryptoState();
-
-  console.log(watchlist, coins);
 
   const toggleDrawer = (anchor, open) => (event) => {
     if (
@@ -165,7 +165,7 @@ export default function UserSidebar() {
                   {coins.map((coin) => {
                     if (watchlist.includes(coin.id))
                       return (
-                        <div className={classes.coin}>
+                        <div className={classes.coin} key={coin.id}>
                           <span>{coin.name}</span>
                           <span style={{ display: "flex", gap: 8 }}>
                             {symbol}{" "}
@@ -178,7 +178,7 @@ export default function UserSidebar() {
                           </span>
                         </div>
                       );
-                    else return <></>;
+                    else return null;
                   })}
                 </div>
               </div>
